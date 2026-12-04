@@ -1,51 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './LatestProducts.css';
+import { latestProductIds, getProductById, type Product } from '../data/products';
 
-export interface LatestProduct {
-  id: string;
-  name: string;
-  subtitle: string;
-  price: number;
-  image: string;
-}
-
-const latestProductsData: LatestProduct[] = [
-  {
-    id: 'lp1',
-    name: 'Air Jordan 1 High Denim',
-    subtitle: 'Special Edition Washed Finish',
-    price: 210.0,
-    image: '/images/products/jordan1_denim.jpg',
-  },
-  {
-    id: 'lp2',
-    name: 'On Cloudmonster All-White',
-    subtitle: 'Ultra Cushion Running Edition',
-    price: 195.0,
-    image: '/images/products/cloudmonster.jpg',
-  },
-  {
-    id: 'lp3',
-    name: 'Air Force 1 Low Premium',
-    subtitle: 'Suede Tan Edition Gold Accent',
-    price: 180.0,
-    image: '/images/products/af1_suede.jpg',
-  },
-  {
-    id: 'lp4',
-    name: 'New Balance 9060 Olive',
-    subtitle: 'Futuristic Sculpted Runner',
-    price: 185.0,
-    image: '/images/products/nb9060_olive.jpg',
-  },
-  {
-    id: 'lp5',
-    name: 'Nike Dunk Low Forest Green',
-    subtitle: 'Vintage Streetwear Edition',
-    price: 165.0,
-    image: '/images/products/dunk_green.jpg',
-  },
-];
+const latestProductsData: Product[] = latestProductIds
+  .map((id) => getProductById(id))
+  .filter((product): product is Product => Boolean(product));
 
 interface LatestProductsProps {
   onAddToCart?: (item: { name: string; price: number; image: string }) => void;

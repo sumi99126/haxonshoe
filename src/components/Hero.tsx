@@ -1,61 +1,36 @@
 import React, { useState, useEffect } from 'react';
 import { Star } from 'lucide-react';
 import './Hero.css';
-
-export interface ShoeOption {
-  id: string;
-  name: string;
-  price: number;
-  rating: number;
-  image: string;
-  rotationAngle: number;
-  circleGradient: string;
-  accentColor: string;
-  description: string;
-}
+import { heroProductIds, getProductById, type Product } from '../data/products';
 
 // Light Red and White smooth top-to-bottom gradient for the backdrop arch
 const redWhiteLightGradient =
   'linear-gradient(180deg, #fecaca 0%, #fee2e2 55%, #fff1f2 100%)';
 
-const haxonProducts: ShoeOption[] = [
-  {
-    id: '1',
-    name: 'Air Force 1 Gold Edition',
-    price: 250,
-    rating: 5,
-    image: '/images/img1.png',
+const heroDisplayStyles: Record<
+  string,
+  { rotationAngle: number; circleGradient: string; accentColor: string }
+> = {
+  'prod-8': {
     rotationAngle: -22,
     circleGradient: redWhiteLightGradient,
     accentColor: '#D31018',
-    description:
-      'Iconic black and white silhouette adorned with gold accents. Features premium full-grain leather construction and signature Air-Sole cushioning.',
   },
-  {
-    id: '2',
-    name: 'Adizero SL Speed',
-    price: 220,
-    rating: 5,
-    image: '/images/img2.png',
+  'prod-7': {
     rotationAngle: -22,
     circleGradient: redWhiteLightGradient,
     accentColor: '#D31018',
-    description:
-      'Engineered for maximum speed and lightweight comfort. Lightstrike Pro foam midsole delivers exceptional energy return on every stride.',
   },
-  {
-    id: '3',
-    name: 'Air Force 1 Traces Edition',
-    price: 240,
-    rating: 5,
-    image: '/images/img3.png',
+  'prod-13': {
     rotationAngle: -22,
     circleGradient: redWhiteLightGradient,
     accentColor: '#D31018',
-    description:
-      'Custom street graphic aesthetic with bold contrast swoosh. Crafted with durable upper leather and signature Air-sole unit for all-day wear.',
   },
-];
+};
+
+const haxonProducts: Product[] = heroProductIds
+  .map((id) => getProductById(id))
+  .filter((product): product is Product => Boolean(product));
 
 interface HeroProps {
   onOpenCart?: () => void;
@@ -66,6 +41,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCart, onAddToCart }) => {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
   const activeShoe = haxonProducts[selectedIndex];
+  const activeStyle = heroDisplayStyles[activeShoe.id] ?? {
+    rotationAngle: -22,
+    circleGradient: redWhiteLightGradient,
+    accentColor: '#D31018',
+  };
 
   // Auto-rotate shoes continuously every 2.5 seconds
   useEffect(() => {
@@ -148,7 +128,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCart, onAddToCart }) => {
             {/* Dome Backdrop Circle (Flat at bottom edge like reference screenshot) */}
             <div
               className="hero-circle-glow"
-              style={{ background: activeShoe.circleGradient }}
+              style={{ background: activeStyle.circleGradient }}
             />
 
             {/* Floating Shoe Stage Positioned Centered over Dome Backdrop */}
@@ -169,7 +149,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCart, onAddToCart }) => {
                   alt={activeShoe.name}
                   className="hero-shoe-image-exact"
                   style={{
-                    '--shoe-rotate': `${activeShoe.rotationAngle}deg`,
+                    '--shoe-rotate': `${activeStyle.rotationAngle}deg`,
                   } as React.CSSProperties}
                 />
               </div>
@@ -219,7 +199,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCart, onAddToCart }) => {
               <div className="badge-details">
                 <h3 className="badge-name">{activeShoe.name}</h3>
                 <div className="badge-rating">
-                  {[...Array(activeShoe.rating)].map((_, i) => (
+                  {[...Array(Math.round(activeShoe.rating))].map((_, i) => (
                     <Star
                       key={i}
                       size={13}

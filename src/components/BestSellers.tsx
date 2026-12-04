@@ -1,103 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, Heart, ShoppingBag, Check, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import './BestSellers.css';
+import { bestSellerIds, getProductById, type Product } from '../data/products';
 
-export interface ProductItem {
-  id: string;
-  name: string;
-  subtitle: string;
-  price: number;
-  oldPrice?: number;
-  rating: number;
-  sizes: string;
-  image: string;
-  badge?: string;
-  badgeType?: 'new' | 'discount' | 'hot';
-}
-
-const bestSellersData: ProductItem[] = [
-  {
-    id: 'prod-1',
-    name: 'ON CLOUDMONSTER STEALTH',
-    subtitle: 'Performance Running',
-    price: 180.0,
-    rating: 4.9,
-    sizes: '40–46',
-    image: '/images/products/cloudmonster.jpg',
-    badge: 'NEW',
-    badgeType: 'new',
-  },
-  {
-    id: 'prod-2',
-    name: 'NIKE AIR FORCE 1 SUEDE',
-    subtitle: 'Classic Lifestyle',
-    price: 120.0,
-    rating: 4.8,
-    sizes: '39–45',
-    image: '/images/products/af1_suede.jpg',
-  },
-  {
-    id: 'prod-3',
-    name: 'AIR JORDAN 1 LOW DENIM',
-    subtitle: 'Heritage Basketball',
-    price: 145.0,
-    oldPrice: 165.0,
-    rating: 4.9,
-    sizes: '40–46',
-    image: '/images/products/jordan1_denim.jpg',
-    badge: '-12%',
-    badgeType: 'discount',
-  },
-  {
-    id: 'prod-4',
-    name: 'ON CLOUDTILT ALL WHITE',
-    subtitle: 'Daily Comfort',
-    price: 160.0,
-    rating: 4.7,
-    sizes: '39–45',
-    image: '/images/products/cloudtilt.jpg',
-    badge: 'HOT',
-    badgeType: 'hot',
-  },
-  {
-    id: 'prod-5',
-    name: 'NEW BALANCE 9060 OLIVE',
-    subtitle: 'Retro Lifestyle',
-    price: 150.0,
-    rating: 4.8,
-    sizes: '40–46',
-    image: '/images/products/nb9060_olive.jpg',
-  },
-  {
-    id: 'prod-6',
-    name: 'NIKE DUNK LOW FOREST',
-    subtitle: 'Streetwear Classic',
-    price: 115.0,
-    rating: 4.8,
-    sizes: '38–45',
-    image: '/images/products/dunk_green.jpg',
-  },
-  {
-    id: 'prod-7',
-    name: 'ADIZERO SL SPEED',
-    subtitle: 'Marathon Trainer',
-    price: 220.0,
-    rating: 4.9,
-    sizes: '41–46',
-    image: '/images/img2.png',
-  },
-  {
-    id: 'prod-8',
-    name: 'AIR FORCE 1 GOLD EDITION',
-    subtitle: 'Limited Edition',
-    price: 250.0,
-    rating: 5.0,
-    sizes: '40–45',
-    image: '/images/img1.png',
-    badge: 'NEW',
-    badgeType: 'new',
-  },
-];
+const bestSellersData: Product[] = bestSellerIds
+  .map((id) => getProductById(id))
+  .filter((product): product is Product => Boolean(product));
 
 interface BestSellersProps {
   onAddToCart?: (product: { name: string; price: number; image: string }) => void;
@@ -159,7 +67,7 @@ export const BestSellers: React.FC<BestSellersProps> = ({ onAddToCart, onOpenPro
     setWishlist((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const handleAddToCart = (product: ProductItem, e: React.MouseEvent) => {
+  const handleAddToCart = (product: Product, e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     if (onAddToCart) {
@@ -323,7 +231,9 @@ export const BestSellers: React.FC<BestSellersProps> = ({ onAddToCart, onOpenPro
                           <span>{product.rating.toFixed(1)}</span>
                         </div>
 
-                        <span className="card-sizes-tag">{product.sizes}</span>
+                        <span className="card-sizes-tag">
+                          {`${product.sizes[0]}–${product.sizes[product.sizes.length - 1]}`}
+                        </span>
                       </div>
                     </div>
                   </div>

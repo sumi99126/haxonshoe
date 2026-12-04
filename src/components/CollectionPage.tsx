@@ -8,170 +8,12 @@ import {
   Star,
 } from 'lucide-react';
 import './CollectionPage.css';
-
-export interface CatalogProduct {
-  id: string;
-  name: string;
-  brand: string;
-  category: string;
-  subtitle: string;
-  price: number;
-  oldPrice?: number;
-  rating: number;
-  sizes: string;
-  image: string;
-  badge?: string;
-  badgeType?: 'new' | 'discount' | 'hot';
-}
-
-const catalogProducts: CatalogProduct[] = [
-  {
-    id: 'prod-1',
-    name: 'ON CLOUDMONSTER STEALTH',
-    brand: 'On Running',
-    category: 'Running',
-    subtitle: 'Performance Running',
-    price: 180.0,
-    rating: 4.9,
-    sizes: '40–46',
-    image: '/images/products/cloudmonster.jpg',
-    badge: 'NEW',
-    badgeType: 'new',
-  },
-  {
-    id: 'prod-2',
-    name: 'NIKE AIR FORCE 1 SUEDE',
-    brand: 'Nike',
-    category: 'Men',
-    subtitle: 'Classic Lifestyle',
-    price: 120.0,
-    rating: 4.8,
-    sizes: '39–45',
-    image: '/images/products/af1_suede.jpg',
-  },
-  {
-    id: 'prod-3',
-    name: 'AIR JORDAN 1 LOW DENIM',
-    brand: 'Jordan',
-    category: 'Men',
-    subtitle: 'Heritage Basketball',
-    price: 145.0,
-    oldPrice: 165.0,
-    rating: 4.9,
-    sizes: '40–46',
-    image: '/images/products/jordan1_denim.jpg',
-    badge: '-12%',
-    badgeType: 'discount',
-  },
-  {
-    id: 'prod-4',
-    name: 'ON CLOUDTILT ALL WHITE',
-    brand: 'On Running',
-    category: 'Casual',
-    subtitle: 'Daily Comfort',
-    price: 160.0,
-    rating: 4.7,
-    sizes: '39–45',
-    image: '/images/products/cloudtilt.jpg',
-    badge: 'HOT',
-    badgeType: 'hot',
-  },
-  {
-    id: 'prod-5',
-    name: 'NEW BALANCE 9060 OLIVE',
-    brand: 'New Balance',
-    category: 'Men',
-    subtitle: 'Retro Lifestyle',
-    price: 150.0,
-    rating: 4.8,
-    sizes: '40–46',
-    image: '/images/products/nb9060_olive.jpg',
-  },
-  {
-    id: 'prod-6',
-    name: 'NIKE DUNK LOW FOREST',
-    brand: 'Nike',
-    category: 'Men',
-    subtitle: 'Streetwear Classic',
-    price: 115.0,
-    rating: 4.8,
-    sizes: '38–45',
-    image: '/images/products/dunk_green.jpg',
-  },
-  {
-    id: 'prod-7',
-    name: 'ADIZERO SL SPEED',
-    brand: 'Adidas',
-    category: 'Running',
-    subtitle: 'Marathon Trainer',
-    price: 220.0,
-    rating: 4.9,
-    sizes: '41–46',
-    image: '/images/img2.png',
-  },
-  {
-    id: 'prod-8',
-    name: 'AIR FORCE 1 GOLD EDITION',
-    brand: 'Nike',
-    category: 'Men',
-    subtitle: 'Limited Edition',
-    price: 250.0,
-    rating: 5.0,
-    sizes: '40–45',
-    image: '/images/img1.png',
-    badge: 'NEW',
-    badgeType: 'new',
-  },
-  {
-    id: 'prod-9',
-    name: 'CROCS ECHO CLOG BLACK',
-    brand: 'Crocs',
-    category: 'Crocs',
-    subtitle: 'Street Foam Clog',
-    price: 80.0,
-    rating: 4.7,
-    sizes: '39–45',
-    image: '/images/categories/crocs.jpg',
-  },
-  {
-    id: 'prod-10',
-    name: 'ASICS GEL-KAYANO 30',
-    brand: 'Asics',
-    category: 'Running',
-    subtitle: 'Stability Running',
-    price: 160.0,
-    rating: 4.9,
-    sizes: '40–46',
-    image: '/images/categories/running.jpg',
-    badge: 'NEW',
-    badgeType: 'new',
-  },
-  {
-    id: 'prod-11',
-    name: 'YEEZY SLIDE ONYX',
-    brand: 'Adidas',
-    category: 'Slides',
-    subtitle: 'Minimalist Comfort',
-    price: 110.0,
-    rating: 4.8,
-    sizes: '38–45',
-    image: '/images/categories/slides.jpg',
-  },
-  {
-    id: 'prod-12',
-    name: 'NIKE AIR MAX PLUS KIDS',
-    brand: 'Nike',
-    category: 'Kids',
-    subtitle: 'Youth Lifestyle',
-    price: 135.0,
-    rating: 4.7,
-    sizes: '34–39',
-    image: '/images/categories/kids.jpg',
-  },
-];
-
-const categoryOptions = ['All', 'Men', 'Kids', 'Running', 'Casual', 'Slides', 'Crocs'];
-const brandOptions = ['All', 'Nike', 'Jordan', 'On Running', 'New Balance', 'Adidas', 'Crocs', 'Asics'];
+import {
+  products,
+  categoryOptions,
+  brandOptions,
+  type Product,
+} from '../data/products';
 
 export interface CollectionPageProps {
   onBackToHome?: () => void;
@@ -192,7 +34,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
 
   // Filter & Sort Logic
   const filteredProducts = useMemo(() => {
-    let result = [...catalogProducts];
+    let result = [...products];
 
     if (selectedCategory !== 'All') {
       result = result.filter((p) => p.category.toLowerCase() === selectedCategory.toLowerCase());
@@ -219,7 +61,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
     setWishlist((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const handleAddToCartClick = (product: CatalogProduct, e: React.MouseEvent) => {
+  const handleAddToCartClick = (product: Product, e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     onAddToCart({
@@ -504,7 +346,9 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
                           <span>{product.rating.toFixed(1)}</span>
                         </div>
 
-                        <span className="card-sizes-tag">{product.sizes}</span>
+                        <span className="card-sizes-tag">
+                          {`${product.sizes[0]}–${product.sizes[product.sizes.length - 1]}`}
+                        </span>
                       </div>
                     </div>
                   </div>
