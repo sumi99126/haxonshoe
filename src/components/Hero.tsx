@@ -34,7 +34,7 @@ const haxonProducts: Product[] = heroProductIds
 
 interface HeroProps {
   onOpenCart?: () => void;
-  onAddToCart?: (item: { name: string; price: number; image: string }) => void;
+  onAddToCart?: (item: { productId: string; variant?: string; quantity?: number }) => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenCart, onAddToCart }) => {
@@ -59,9 +59,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCart, onAddToCart }) => {
   const handleProductCardClick = () => {
     if (onAddToCart) {
       onAddToCart({
-        name: activeShoe.name,
-        price: activeShoe.price,
-        image: activeShoe.image,
+        productId: activeShoe.id,
+        quantity: 1,
       });
     } else if (onOpenCart) {
       onOpenCart();

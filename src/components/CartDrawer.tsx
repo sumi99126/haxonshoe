@@ -4,6 +4,7 @@ import './CartDrawer.css';
 
 export interface CartItem {
   id: string;
+  productId: string;
   name: string;
   variant: string;
   price: number;

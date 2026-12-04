@@ -8,7 +8,7 @@ const bestSellersData: Product[] = bestSellerIds
   .filter((product): product is Product => Boolean(product));
 
 interface BestSellersProps {
-  onAddToCart?: (product: { name: string; price: number; image: string }) => void;
+  onAddToCart?: (item: { productId: string; variant?: string; quantity?: number }) => void;
   onOpenProductPage?: (productId: string) => void;
 }
 
@@ -72,9 +72,8 @@ export const BestSellers: React.FC<BestSellersProps> = ({ onAddToCart, onOpenPro
     e.stopPropagation();
     if (onAddToCart) {
       onAddToCart({
-        name: product.name,
-        price: product.price,
-        image: product.image,
+        productId: product.id,
+        quantity: 1,
       });
     }
 

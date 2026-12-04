@@ -17,7 +17,7 @@ import {
 
 export interface CollectionPageProps {
   onBackToHome?: () => void;
-  onAddToCart: (product: { name: string; price: number; image: string }) => void;
+  onAddToCart: (item: { productId: string; variant?: string; quantity?: number }) => void;
   onOpenProductPage: (productId: string) => void;
 }
 
@@ -65,9 +65,8 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
     e.preventDefault();
     e.stopPropagation();
     onAddToCart({
-      name: product.name,
-      price: product.price,
-      image: product.image,
+      productId: product.id,
+      quantity: 1,
     });
 
     setAddedItems((prev) => ({ ...prev, [product.id]: true }));

@@ -17,7 +17,7 @@ import { getProductById } from '../data/products';
 export interface ProductDetailProps {
   productId: string;
   onBackToHome?: () => void;
-  onAddToCart: (product: { name: string; price: number; image: string }) => void;
+  onAddToCart: (item: { productId: string; variant?: string; quantity?: number }) => void;
 }
 
 export const ProductDetail: React.FC<ProductDetailProps> = ({
@@ -57,9 +57,8 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
 
   const handleAddToCart = () => {
     onAddToCart({
-      name: product.name,
-      price: product.price,
-      image: product.image,
+      productId: product.id,
+      quantity,
     });
     setAddedSuccess(true);
     setTimeout(() => setAddedSuccess(false), 2000);

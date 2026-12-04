@@ -7,7 +7,7 @@ const latestProductsData: Product[] = latestProductIds
   .filter((product): product is Product => Boolean(product));
 
 interface LatestProductsProps {
-  onAddToCart?: (item: { name: string; price: number; image: string }) => void;
+  onAddToCart?: (item: { productId: string; variant?: string; quantity?: number }) => void;
   onOpenProductPage?: (productId: string) => void;
 }
 
@@ -73,9 +73,8 @@ export const LatestProducts: React.FC<LatestProductsProps> = ({
                     onOpenProductPage(product.id);
                   } else {
                     onAddToCart?.({
-                      name: `${product.name} - ${product.subtitle}`,
-                      price: product.price,
-                      image: product.image,
+                      productId: product.id,
+                      quantity: 1,
                     });
                   }
                 }}

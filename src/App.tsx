@@ -15,30 +15,21 @@ import ProductDetail from './components/ProductDetail';
 import CollectionPage from './components/CollectionPage';
 import CartDrawer from './components/CartDrawer';
 import type { CartItem } from './components/CartDrawer';
+import { getProductById } from './data/products';
 import './App.css';
+
+interface CartEntry {
+  id: string;
+  productId: string;
+  variant: string;
+  quantity: number;
+}
 
 function App() {
   const [currentView, setCurrentView] = useState<'home' | 'collection' | 'product'>('home');
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
-  const [cartItems, setCartItems] = useState<CartItem[]>([
-    {
-      id: '1',
-      name: 'Air Force 1 Gold Edition',
-      variant: 'Men • Size: US 10.0',
-      price: 250.0,
-      quantity: 1,
-      image: '/images/img1.png',
-    },
-    {
-      id: '2',
-      name: 'Adizero SL Speed',
-      variant: 'Men • Size: US 9.5',
-      price: 220.0,
-      quantity: 1,
-      image: '/images/img2.png',
-    },
-  ]);
+  const [cartItems, setCartItems] = useState<CartEntry[]>([]);
 
   const handleGoHome = () => {
     setCurrentView('home');
@@ -70,30 +61,63 @@ function App() {
     setCartItems((prev) => prev.filter((item) => item.id !== id));
   };
 
-  const handleAddToCart = (item: { name: string; price: number; image: string }) => {
+  const handleAddToCart = ({
+    productId,
+    variant,
+    quantity = 1,
+  }: {
+    productId: string;
+    variant?: string;
+    quantity?: number;
+  }) => {
+    const product = getProductById(productId);
+    if (!product) return;
+
+    const resolvedVariant = variant ?? `${product.category} • Standard Fit`;
+    const addQty = Math.max(1, quantity);
+
     setCartItems((prev) => {
-      const existing = prev.find((i) => i.name === item.name);
+      const existing = prev.find(
+        (i) => i.productId === productId && i.variant === resolvedVariant
+      );
       if (existing) {
         return prev.map((i) =>
-          i.name === item.name ? { ...i, quantity: i.quantity + 1 } : i
+          i.id === existing.id ? { ...i, quantity: i.quantity + addQty } : i
         );
       }
       return [
         ...prev,
         {
-          id: Date.now().toString(),
-          name: item.name,
-          variant: 'Men • Standard Fit',
-          price: item.price,
-          quantity: 1,
-          image: item.image,
+          id: `${productId}::${resolvedVariant}`,
+          productId,
+          variant: resolvedVariant,
+          quantity: addQty,
         },
       ];
     });
     setIsCartOpen(true);
   };
 
-  const totalCartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const resolvedCartItems: CartItem[] = cartItems
+    .map((entry) => {
+      const product = getProductById(entry.productId);
+      if (!product) return null;
+      return {
+        id: entry.id,
+        productId: entry.productId,
+        name: product.name,
+        variant: entry.variant,
+        price: product.price,
+        quantity: entry.quantity,
+        image: product.image,
+      };
+    })
+    .filter((item): item is CartItem => item !== null);
+
+  const totalCartCount = resolvedCartItems.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
 
   return (
     <div className="app-container">
@@ -146,7 +170,7 @@ function App() {
       <CartDrawer
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
-        items={cartItems}
+        items={resolvedCartItems}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
       />
