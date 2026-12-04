@@ -8,7 +8,7 @@ const latestProductsData: Product[] = latestProductIds
 
 interface LatestProductsProps {
   onAddToCart?: (item: { name: string; price: number; image: string }) => void;
-  onOpenProductPage?: () => void;
+  onOpenProductPage?: (productId: string) => void;
 }
 
 export const LatestProducts: React.FC<LatestProductsProps> = ({
@@ -70,7 +70,7 @@ export const LatestProducts: React.FC<LatestProductsProps> = ({
                 style={{ '--row-index': idx } as React.CSSProperties}
                 onClick={() => {
                   if (onOpenProductPage) {
-                    onOpenProductPage();
+                    onOpenProductPage(product.id);
                   } else {
                     onAddToCart?.({
                       name: `${product.name} - ${product.subtitle}`,

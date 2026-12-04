@@ -9,7 +9,7 @@ const bestSellersData: Product[] = bestSellerIds
 
 interface BestSellersProps {
   onAddToCart?: (product: { name: string; price: number; image: string }) => void;
-  onOpenProductPage?: () => void;
+  onOpenProductPage?: (productId: string) => void;
 }
 
 export const BestSellers: React.FC<BestSellersProps> = ({ onAddToCart, onOpenProductPage }) => {
@@ -157,7 +157,7 @@ export const BestSellers: React.FC<BestSellersProps> = ({ onAddToCart, onOpenPro
                   className="carousel-slide"
                   style={{ '--slide-index': idx } as React.CSSProperties}
                 >
-                  <div className="product-card-ref" onClick={() => onOpenProductPage?.()}>
+                  <div className="product-card-ref" onClick={() => onOpenProductPage?.(product.id)}>
                     {/* Top Row: Badge & Wishlist Heart */}
                     <div className="card-top-bar">
                       {product.badge ? (

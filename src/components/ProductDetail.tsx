@@ -12,15 +12,17 @@ import {
   Check,
 } from 'lucide-react';
 import './ProductDetail.css';
+import { getProductById } from '../data/products';
 
 export interface ProductDetailProps {
+  productId: string;
   onBackToHome?: () => void;
   onAddToCart: (product: { name: string; price: number; image: string }) => void;
 }
 
-const mainProductImage = '/images/img1.png';
-
 export const ProductDetail: React.FC<ProductDetailProps> = ({
+  productId,
+  onBackToHome,
   onAddToCart,
 }) => {
   const [quantity, setQuantity] = useState<number>(1);
@@ -29,24 +31,35 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
   const [activeTab, setActiveTab] = useState<'description' | 'specifications' | 'shipping' | 'reviews'>('description');
   const [showSizeGuide, setShowSizeGuide] = useState<boolean>(false);
 
-  const product = {
-    name: 'AIR FORCE 1 GOLD EDITION',
-    brand: 'NIKE • HAXON EXCLUSIVE',
-    price: 250.0,
-    oldPrice: 290.0,
-    rating: 5.0,
-    reviewCount: 128,
-    sku: 'HX-AF1-GLD-2026',
-    inStock: true,
-    description:
-      'Engineered with premium full-grain leather, metallic gold foil swoosh overlays, and encapsulated Air-sole cushioning. The Air Force 1 Gold Edition blends heritage basketball style with modern street luxury.',
-  };
+  const product = getProductById(productId);
+
+  if (!product) {
+    return (
+      <div className="pdp-wrapper">
+        <div className="pdp-container">
+          <div className="pdp-breadcrumbs-bar">
+            <button
+              type="button"
+              className="pdp-back-btn"
+              onClick={() => onBackToHome?.()}
+            >
+              ← Back to Home
+            </button>
+          </div>
+          <h1 className="pdp-title">Product not found</h1>
+          <p className="pdp-vat-note">
+            Sorry, we couldn&apos;t find that sneaker in our catalog.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   const handleAddToCart = () => {
     onAddToCart({
       name: product.name,
       price: product.price,
-      image: mainProductImage,
+      image: product.image,
     });
     setAddedSuccess(true);
     setTimeout(() => setAddedSuccess(false), 2000);
@@ -60,10 +73,18 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
           {/* Left Column: Single Product Photo */}
           <div className="pdp-gallery-col">
             <div className="pdp-main-image-wrap">
-              <span className="pdp-badge-pill new">LIMITED DROP</span>
-              <span className="pdp-badge-pill discount">-14% OFF</span>
+              {product.badge && (
+                <span
+                  className={`pdp-badge-pill ${
+                    product.badgeType === 'discount' ? 'discount' : 'new'
+                  }`}
+                  style={product.badgeType === 'discount' ? { left: '16px' } : undefined}
+                >
+                  {product.badge}
+                </span>
+              )}
               <img
-                src={mainProductImage}
+                src={product.image}
                 alt={product.name}
                 className="pdp-main-img"
               />
@@ -84,30 +105,43 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
 
           {/* Right Column: Product Info & Purchase Actions */}
           <div className="pdp-info-col">
-            <div className="pdp-brand-tag">{product.brand}</div>
+            <div className="pdp-brand-tag">
+              {product.brand}
+              {product.sku ? ` • SKU: ${product.sku}` : ''}
+            </div>
             <h1 className="pdp-title">{product.name}</h1>
 
             {/* Rating & Reviews Bar */}
             <div className="pdp-rating-row">
               <div className="pdp-stars">
-                {[...Array(5)].map((_, i) => (
+                {[...Array(Math.round(product.rating))].map((_, i) => (
                   <Star key={i} size={15} fill="#f59e0b" stroke="#f59e0b" />
                 ))}
               </div>
               <span className="pdp-rating-score">{product.rating.toFixed(1)}</span>
-              <span className="pdp-review-count">({product.reviewCount} verified reviews)</span>
-              <span className="pdp-stock-status">In Stock (Fast Shipping)</span>
+              <span className="pdp-review-count">({product.reviewCount ?? 0} verified reviews)</span>
+              <span className="pdp-stock-status">
+                {product.inStock ? 'In Stock (Fast Shipping)' : 'Out of Stock'}
+              </span>
             </div>
 
             {/* Price Block */}
             <div className="pdp-price-card">
               <div className="pdp-price-row">
                 <span className="pdp-price-current">${product.price.toFixed(2)}</span>
-                <span className="pdp-price-old">${product.oldPrice?.toFixed(2)}</span>
-                <span className="pdp-save-tag">SAVE ${(product.oldPrice! - product.price).toFixed(0)}</span>
+                {product.oldPrice && (
+                  <>
+                    <span className="pdp-price-old">${product.oldPrice.toFixed(2)}</span>
+                    <span className="pdp-save-tag">SAVE ${(product.oldPrice - product.price).toFixed(0)}</span>
+                  </>
+                )}
               </div>
               <p className="pdp-vat-note">Tax included. Free express shipping on orders over $150.</p>
             </div>
+
+            <p className="pdp-vat-note" style={{ marginBottom: '20px', fontSize: '14px', color: '#475569' }}>
+              {product.description}
+            </p>
 
             {/* Size Guide Button Option */}
             <div className="pdp-option-section">
@@ -216,7 +250,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
               className={`pdp-tab-btn ${activeTab === 'reviews' ? 'active' : ''}`}
               onClick={() => setActiveTab('reviews')}
             >
-              Customer Reviews ({product.reviewCount})
+              Customer Reviews ({product.reviewCount ?? 0})
             </button>
           </div>
 
@@ -255,7 +289,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                     </tr>
                     <tr>
                       <td>Style Code</td>
-                      <td>HX-AF1-GLD-2026</td>
+                      <td>{product.sku ?? 'N/A'}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -276,14 +310,14 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
             {activeTab === 'reviews' && (
               <div className="tab-pane">
                 <div className="reviews-summary-box">
-                  <div className="rev-big-score">5.0</div>
+                  <div className="rev-big-score">{product.rating.toFixed(1)}</div>
                   <div className="rev-stars-col">
                     <div className="pdp-stars">
-                      {[...Array(5)].map((_, i) => (
+                      {[...Array(Math.round(product.rating))].map((_, i) => (
                         <Star key={i} size={16} fill="#f59e0b" stroke="#f59e0b" />
                       ))}
                     </div>
-                    <span>Based on 128 verified purchases</span>
+                    <span>Based on {product.reviewCount ?? 0} verified purchases</span>
                   </div>
                 </div>
 

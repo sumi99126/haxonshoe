@@ -18,7 +18,7 @@ import {
 export interface CollectionPageProps {
   onBackToHome?: () => void;
   onAddToCart: (product: { name: string; price: number; image: string }) => void;
-  onOpenProductPage: () => void;
+  onOpenProductPage: (productId: string) => void;
 }
 
 export const CollectionPage: React.FC<CollectionPageProps> = ({
@@ -271,7 +271,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
                   <div
                     key={product.id}
                     className="product-card-ref"
-                    onClick={() => onOpenProductPage()}
+                    onClick={() => onOpenProductPage(product.id)}
                   >
                     {/* Top Row: Badge & Wishlist Heart */}
                     <div className="card-top-bar">

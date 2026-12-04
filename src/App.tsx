@@ -19,6 +19,7 @@ import './App.css';
 
 function App() {
   const [currentView, setCurrentView] = useState<'home' | 'collection' | 'product'>('home');
+  const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
   const [cartItems, setCartItems] = useState<CartItem[]>([
     {
@@ -49,7 +50,8 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenProductPage = () => {
+  const handleOpenProductPage = (productId: string) => {
+    setSelectedProductId(productId);
     setCurrentView('product');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -134,6 +136,7 @@ function App() {
         )}
         {currentView === 'product' && (
           <ProductDetail
+            productId={selectedProductId ?? ''}
             onBackToHome={handleGoHome}
             onAddToCart={handleAddToCart}
           />
