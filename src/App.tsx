@@ -15,7 +15,7 @@ import ProductDetail from './components/ProductDetail';
 import CollectionPage from './components/CollectionPage';
 import CartDrawer from './components/CartDrawer';
 import type { CartItem } from './components/CartDrawer';
-import WhatsAppButton from './components/WhatsAppButton';
+import ChatLauncher from './components/ChatLauncher';
 import './App.css';
 
 function App() {
@@ -148,7 +148,7 @@ function App() {
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
       />
-      <WhatsAppButton />
+      <ChatLauncher />
     </div>
   );
 }
