@@ -1,0 +1,11 @@
+order_id,customer_name,email,phone,product_id,product_name,size,color,quantity,subtotal,shipping_method,shipping_cost,total,status,order_date,tracking_number,estimated_delivery,delivered_date
+HX-1001,Ayesha Khan,ayesha.khan@example.com,+923001112201,prod-1,ON CLOUDMONSTER STEALTH,40,Black,1,180,Standard,0,180,Delivered,2026-11-12,HX-TRK-48201,2026-11-18,2026-11-18
+HX-1002,Bilal Ahmed,bilal.ahmed@example.com,+923001112202,prod-7,ADIZERO SL SPEED,43,Core Black,1,220,Standard,0,220,Dispatched,2026-12-02,HX-TRK-48202,2026-12-08,
+HX-1003,Sara Malik,sara.malik@example.com,+923001112203,prod-9,CROCS ECHO CLOG BLACK,39,Black,1,80,Standard,6,86,Processing,2026-12-05,,2026-12-12,
+HX-1004,Hamza Ali,hamza.ali@example.com,+923001112204,prod-2,NIKE AIR FORCE 1 SUEDE,42,Tan Suede,1,120,Standard,0,120,Out for delivery,2026-11-30,HX-TRK-48204,2026-12-06,
+HX-1005,Fatima Noor,fatima.noor@example.com,+923001112205,prod-4,ON CLOUDTILT ALL WHITE,39,All White,2,320,Standard,0,320,Delivered,2026-11-20,HX-TRK-48205,2026-11-26,2026-11-26
+HX-1006,Usman Raza,usman.raza@example.com,+923001112206,prod-12,NIKE AIR MAX PLUS KIDS,36,Black,1,135,Standard,0,135,Dispatched,2026-12-03,HX-TRK-48206,2026-12-09,
+HX-1007,Zainab Iqbal,zainab.iqbal@example.com,+923001112207,prod-11,YEEZY SLIDE ONYX,40,Onyx,1,110,Standard,0,110,Processing,2026-12-06,,2026-12-13,
+HX-1008,Daniyal Shah,daniyal.shah@example.com,+923001112208,prod-3,AIR JORDAN 1 LOW DENIM,44,Washed Denim,1,145,Express,15,160,Dispatched,2026-12-04,HX-TRK-48208,2026-12-08,
+HX-1009,Hira Siddiqui,hira.siddiqui@example.com,+923001112209,prod-10,ASICS GEL-KAYANO 30,40,Glow Yellow,1,160,Standard,0,160,Delivered,2026-11-27,HX-TRK-48209,2026-12-02,2026-12-02
+HX-1010,Omar Farooq,omar.farooq@example.com,+923001112210,prod-6,NIKE DUNK LOW FOREST,42,Forest Green,1,115,Standard,0,115,Cancelled,2026-12-04,,,

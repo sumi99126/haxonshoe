@@ -1,0 +1,15 @@
+[
+  { "id": "prod-1", "name": "ON CLOUDMONSTER STEALTH", "brand": "On Running", "category": "Running", "price": 180, "currency": "USD", "sizes": [40, 41, 42, 43, 44, 45, 46], "colors": ["Black", "Stealth Grey"], "inStock": true },
+  { "id": "prod-2", "name": "NIKE AIR FORCE 1 SUEDE", "brand": "Nike", "category": "Men", "price": 120, "currency": "USD", "sizes": [39, 40, 41, 42, 43, 44, 45], "colors": ["Tan Suede", "Sail"], "inStock": true },
+  { "id": "prod-3", "name": "AIR JORDAN 1 LOW DENIM", "brand": "Jordan", "category": "Men", "price": 145, "currency": "USD", "sizes": [40, 41, 42, 43, 44, 45, 46], "colors": ["Washed Denim", "White"], "inStock": true },
+  { "id": "prod-4", "name": "ON CLOUDTILT ALL WHITE", "brand": "On Running", "category": "Casual", "price": 160, "currency": "USD", "sizes": [39, 40, 41, 42, 43, 44, 45], "colors": ["All White"], "inStock": true },
+  { "id": "prod-5", "name": "NEW BALANCE 9060 OLIVE", "brand": "New Balance", "category": "Men", "price": 150, "currency": "USD", "sizes": [40, 41, 42, 43, 44, 45, 46], "colors": ["Olive", "Grey"], "inStock": true },
+  { "id": "prod-6", "name": "NIKE DUNK LOW FOREST", "brand": "Nike", "category": "Men", "price": 115, "currency": "USD", "sizes": [38, 39, 40, 41, 42, 43, 44, 45], "colors": ["Forest Green", "White"], "inStock": true },
+  { "id": "prod-7", "name": "ADIZERO SL SPEED", "brand": "Adidas", "category": "Running", "price": 220, "currency": "USD", "sizes": [41, 42, 43, 44, 45, 46], "colors": ["Core Black", "Solar Red"], "inStock": true },
+  { "id": "prod-8", "name": "AIR FORCE 1 GOLD EDITION", "brand": "Nike", "category": "Men", "price": 250, "currency": "USD", "sizes": [40, 41, 42, 43, 44, 45], "colors": ["Black", "White", "Metallic Gold"], "inStock": true },
+  { "id": "prod-9", "name": "CROCS ECHO CLOG BLACK", "brand": "Crocs", "category": "Crocs", "price": 80, "currency": "USD", "sizes": [39, 40, 41, 42, 43, 44, 45], "colors": ["Black"], "inStock": true },
+  { "id": "prod-10", "name": "ASICS GEL-KAYANO 30", "brand": "Asics", "category": "Running", "price": 160, "currency": "USD", "sizes": [40, 41, 42, 43, 44, 45, 46], "colors": ["Black", "Glow Yellow"], "inStock": true },
+  { "id": "prod-11", "name": "YEEZY SLIDE ONYX", "brand": "Adidas", "category": "Slides", "price": 110, "currency": "USD", "sizes": [38, 39, 40, 41, 42, 43, 44, 45], "colors": ["Onyx"], "inStock": true },
+  { "id": "prod-12", "name": "NIKE AIR MAX PLUS KIDS", "brand": "Nike", "category": "Kids", "price": 135, "currency": "USD", "sizes": [34, 35, 36, 37, 38, 39], "colors": ["Black", "University Red"], "inStock": true },
+  { "id": "prod-13", "name": "AIR FORCE 1 TRACES EDITION", "brand": "Nike", "category": "Men", "price": 240, "currency": "USD", "sizes": [40, 41, 42, 43, 44, 45], "colors": ["White", "Black", "Red"], "inStock": true }
+]
