@@ -17,6 +17,8 @@ interface CartDrawerProps {
   items: CartItem[];
   onUpdateQuantity: (id: string, newQty: number) => void;
   onRemoveItem: (id: string) => void;
+  onViewCart?: () => void;
+  onCheckout?: () => void;
 }
 
 export const CartDrawer: React.FC<CartDrawerProps> = ({
@@ -25,6 +27,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   items,
   onUpdateQuantity,
   onRemoveItem,
+  onViewCart,
+  onCheckout,
 }) => {
   const totalAmount = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -134,10 +138,30 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </span>
             </div>
 
-            <button type="button" className="cart-checkout-btn">
-              <span>Checkout</span>
-              <ArrowRight size={18} />
-            </button>
+            <div className="cart-footer-actions">
+              <button
+                type="button"
+                className="cart-view-btn"
+                onClick={() => {
+                  onClose();
+                  onViewCart?.();
+                }}
+              >
+                <span>View Cart</span>
+              </button>
+
+              <button
+                type="button"
+                className="cart-checkout-btn"
+                onClick={() => {
+                  onClose();
+                  onCheckout?.();
+                }}
+              >
+                <span>Checkout</span>
+                <ArrowRight size={18} />
+              </button>
+            </div>
           </div>
         )}
       </div>
