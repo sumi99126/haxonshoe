@@ -15,10 +15,15 @@ import ProductDetail from './components/ProductDetail';
 import CollectionPage from './components/CollectionPage';
 import CartDrawer from './components/CartDrawer';
 import type { CartItem } from './components/CartDrawer';
+import CartPage from './components/CartPage';
+import CheckoutPage from './components/CheckoutPage';
+import ChatLauncher from './components/ChatLauncher';
 import './App.css';
 
 function App() {
-  const [currentView, setCurrentView] = useState<'home' | 'collection' | 'product'>('home');
+  const [currentView, setCurrentView] = useState<
+    'home' | 'collection' | 'product' | 'cart' | 'checkout'
+  >('home');
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
   const [cartItems, setCartItems] = useState<CartItem[]>([
     {
@@ -52,6 +57,20 @@ function App() {
   const handleOpenProductPage = () => {
     setCurrentView('product');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenCartPage = () => {
+    setCurrentView('cart');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenCheckoutPage = () => {
+    setCurrentView('checkout');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleClearCart = () => {
+    setCartItems([]);
   };
 
   const handleUpdateQuantity = (id: string, newQty: number) => {
@@ -138,6 +157,23 @@ function App() {
             onAddToCart={handleAddToCart}
           />
         )}
+        {currentView === 'cart' && (
+          <CartPage
+            items={cartItems}
+            onUpdateQuantity={handleUpdateQuantity}
+            onRemoveItem={handleRemoveItem}
+            onContinueShopping={handleGoHome}
+            onProceedToCheckout={handleOpenCheckoutPage}
+          />
+        )}
+        {currentView === 'checkout' && (
+          <CheckoutPage
+            items={cartItems}
+            onBackToCart={handleOpenCartPage}
+            onContinueShopping={handleGoHome}
+            onOrderComplete={handleClearCart}
+          />
+        )}
       </main>
       <Footer />
       <CartDrawer
@@ -146,7 +182,10 @@ function App() {
         items={cartItems}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
+        onViewCart={handleOpenCartPage}
+        onCheckout={handleOpenCheckoutPage}
       />
+      <ChatLauncher />
     </div>
   );
 }
